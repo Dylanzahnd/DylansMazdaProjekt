@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A personal university project about the 1992 Mazda MX-5 NA.">
+    <title>Contact | Mazda MX-5 NA</title>
+    <!-- Diese Datei gestaltet alle drei Seiten. -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Navigation: Jeder Link öffnet eine der drei HTML-Dateien. -->
+    <nav class="topnav" aria-label="Main navigation">
+        <a class="logo" href="index.html">MX-5 / 1992</a>
+        <a href="index.html">The Icon</a>
+        <a href="my-story.html">My Story</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+
+    <!-- 2. Hauptinhalt der jeweiligen Seite. -->
+    <main id="main">
+        <section class="text-section">
+            <p class="eyebrow">CONTACT</p>
+            <h1>Let’s talk MX-5.</h1>
+            <p>Have a question about the car or this university project? Try the hypothetical contact form below.</p>
+            <p id="demo-help">Demo only: no message is sent or saved by this website. Required fields are marked *.</p>
+
+            <!-- Ein einfaches Formular, ohne zusätzliche Layout-Boxen. -->
+            <form class="contact-form" aria-describedby="demo-help">
+                <label for="name">Name *</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="Subject (optional)">
+
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Your message" required></textarea>
+
+                <!-- Disabled verhindert das Absenden. Reset ist eine HTML-Funktion. -->
+                <button class="button" type="submit" disabled>Send message (demo)</button>
+                <button class="button" type="reset">Reset form</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- 3. Gleicher Footer auf allen drei Seiten. -->
+    <footer>
+        <p>MX-5 / 1992 · A personal university project</p>
+        <a href="my-story.html#impressum">Impressum</a>
+        <!-- for und id verbinden Text und Checkbox. CSS prüft :checked. -->
+        <label class="theme-toggle" for="light-mode">
+            <input type="checkbox" id="light-mode">
+            Light mode
+        </label>
+    </footer>
+</body>
+</html>

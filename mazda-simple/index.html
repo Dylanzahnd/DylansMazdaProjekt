@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A personal university project about the 1992 Mazda MX-5 NA.">
+    <title>The Icon | Mazda MX-5 NA</title>
+    <!-- Diese Datei gestaltet alle drei Seiten. -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Navigation: Jeder Link öffnet eine der drei HTML-Dateien. -->
+    <nav class="topnav" aria-label="Main navigation">
+        <a class="logo" href="index.html">MX-5 / 1992</a>
+        <a href="index.html" class="active" aria-current="page">The Icon</a>
+        <a href="my-story.html">My Story</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Das Bild liegt im Header; .hero-text legt den Text darüber. -->
+    <header class="hero">
+        <img src="img/side.jpg" alt="Yellow Mazda MX-5 with its roof down" width="1600" height="1067">
+        <div class="hero-text">
+            <p>MAZDA MX-5 NA · 1992</p>
+            <h1>Small car.<br>Big personality.</h1>
+            <p>Two seats. Pop-up headlights. An open roof.</p>
+            <a class="button" href="#car">Discover the car</a>
+        </div>
+    </header>
+
+    <!-- 2. Hauptinhalt der jeweiligen Seite. -->
+    <main id="main">
+        <section id="car">
+            <h2>A face you remember.</h2>
+            <p>The first-generation MX-5 is known for its compact shape and pop-up headlights. Introduced in 1989, it brought the classic lightweight roadster idea to a new generation.</p>
+            <!-- Ein Grid, drei Karten: Bild, Titel und Text. -->
+            <div class="card-grid">
+                <article class="card">
+                    <img src="img/rear.jpg" alt="Rear view of the yellow Mazda MX-5" width="1600" height="1067" loading="lazy">
+                    <h3>Rear-wheel drive</h3>
+                    <p>Power goes to the rear wheels for a playful and engaging driving experience.</p>
+                </article>
+                <article class="card">
+                    <img src="img/engine.jpg" alt="The Mazda MX-5 engine bay" width="1600" height="1067" loading="lazy">
+                    <h3>Front-mounted engine</h3>
+                    <p>A lightweight engine at the front helps create balanced handling.</p>
+                </article>
+                <article class="card">
+                    <img src="img/overhead.jpg" alt="MX-5 from above, showing its two seats and open roof" width="1600" height="1067" loading="lazy">
+                    <h3>Two seats. Pure freedom.</h3>
+                    <p>A simple two-seat roadster with an open roof and a personality of its own.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>A closer look.</h2>
+            <p>Select a photo for a closer look. Use the × in the top-right corner to close it.</p>
+            <div class="card-grid gallery-grid">
+                <figure>
+                    <a href="#photo-opposite-side" aria-label="Enlarge photo: opposite side">
+                        <img src="img/opposite-side.jpg" alt="Opposite side of the yellow Mazda MX-5" width="1600" height="1067" loading="lazy">
+                    </a>
+                    <figcaption>The other side</figcaption>
+                </figure>
+                <figure>
+                    <a href="#photo-headlight" aria-label="Enlarge photo: headlight">
+                        <img src="img/headlight.jpg" alt="Raised pop-up headlight" width="1600" height="1067" loading="lazy">
+                    </a>
+                    <figcaption>Pop-up headlight</figcaption>
+                </figure>
+                <figure>
+                    <a href="#photo-interior" aria-label="Enlarge photo: interior">
+                        <img src="img/interior.jpg" alt="Mazda MX-5 interior with its steering wheel, dashboard and manual gear lever" width="1600" height="1064" loading="lazy">
+                    </a>
+                    <figcaption>Inside the cockpit</figcaption>
+                </figure>
+                <figure>
+                    <a href="#photo-bonnet" aria-label="Enlarge photo: bonnet">
+                        <img src="img/bonnet.jpg" alt="Mazda MX-5 with its bonnet raised" width="1600" height="1067" loading="lazy">
+                    </a>
+                    <figcaption>Under the bonnet</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="text-section">
+            <h2>More than a car.</h2>
+            <p>The Mazda MX-5 helped me through rough times. It gave me something to look forward to.</p>
+            <a class="button" href="my-story.html">Read my story</a>
+        </section>
+    </main>
+
+    <!-- 3. Gleicher Footer auf allen drei Seiten. -->
+    <footer>
+        <p>MX-5 / 1992 · A personal university project</p>
+        <a href="my-story.html#impressum">Impressum</a>
+        <!-- for und id verbinden Text und Checkbox. CSS prüft :checked. -->
+        <label class="theme-toggle" for="light-mode">
+            <input type="checkbox" id="light-mode">
+            Light mode
+        </label>
+    </footer>
+
+    <!-- Der Bild-Link öffnet die passende ID. CSS :target zeigt diese Ansicht. -->
+    <div class="lightbox" id="photo-opposite-side" tabindex="-1" role="region" aria-label="Enlarged photo: Opposite side of the yellow Mazda MX-5">
+        <div class="lightbox-content">
+            <a class="lightbox-close" href="#gallery" aria-label="Close photo">×</a>
+            <img src="img/opposite-side.jpg" alt="Opposite side of the yellow Mazda MX-5" loading="lazy">
+        </div>
+    </div>
+
+    <div class="lightbox" id="photo-headlight" tabindex="-1" role="region" aria-label="Enlarged photo: Raised pop-up headlight">
+        <div class="lightbox-content">
+            <a class="lightbox-close" href="#gallery" aria-label="Close photo">×</a>
+            <img src="img/headlight.jpg" alt="Raised pop-up headlight" loading="lazy">
+        </div>
+    </div>
+
+    <div class="lightbox" id="photo-interior" tabindex="-1" role="region" aria-label="Enlarged photo: Mazda MX-5 interior with its steering wheel, dashboard and manual gear lever">
+        <div class="lightbox-content">
+            <a class="lightbox-close" href="#gallery" aria-label="Close photo">×</a>
+            <img src="img/interior.jpg" alt="Mazda MX-5 interior with its steering wheel, dashboard and manual gear lever" loading="lazy">
+        </div>
+    </div>
+
+    <div class="lightbox" id="photo-bonnet" tabindex="-1" role="region" aria-label="Enlarged photo: Mazda MX-5 with its bonnet raised">
+        <div class="lightbox-content">
+            <a class="lightbox-close" href="#gallery" aria-label="Close photo">×</a>
+            <img src="img/bonnet.jpg" alt="Mazda MX-5 with its bonnet raised" loading="lazy">
+        </div>
+    </div>
+</body>
+</html>
