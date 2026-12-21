@@ -1,0 +1,451 @@
+/* 1. Lokale Schrift: normal und fett. */
+@font-face {
+    font-family: Barlow;
+    src: url("../fonts/Barlow-Regular.ttf");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Barlow;
+    src: url("../fonts/Barlow-Bold.ttf");
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* 2. Nur sechs Farbvariablen für die ganze Website. */
+:root {
+    color-scheme: dark;
+    --background: #141414;
+    --surface: #252525;
+    --text: #f5f2ea;
+    --accent: #ffd447;
+    --button-text: #141414;
+    --border: #747474;
+}
+
+/* Wenn die Checkbox im Footer angehakt ist, gelten diese Farben. */
+body:has(#light-mode:checked) {
+    color-scheme: light;
+    --background: #edf4e8;
+    --surface: #ffffff;
+    --text: #19382b;
+    --accent: #286343;
+    --button-text: #ffffff;
+    --border: #809a83;
+}
+
+/* 3. Grundlagen: gleiche Schrift und einfache Abstände. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Barlow, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 23px;
+}
+
+h1, h2, h3 {
+    margin: 0 0 16px;
+}
+
+p {
+    margin: 0 0 24px;
+}
+
+a {
+    color: var(--accent);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    top: 8px;
+    background: var(--background);
+    padding: 12px;
+}
+
+/* 4. Navigation: Flexbox stellt das Logo und die Links nebeneinander. */
+.topnav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    margin-right: auto;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.topnav a {
+    display: inline-block;
+    padding: 8px 0;
+    text-decoration: none;
+}
+
+.topnav a:hover, .topnav .active {
+    text-decoration: underline;
+}
+
+.topnav .active {
+    font-weight: 700;
+}
+
+/* 5. Titelbild: .hero ist der Bezugspunkt für .hero-text. */
+.hero {
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    object-position: center 75%;
+}
+
+.hero-text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+}
+
+.hero-text h1 {
+    font-size: 64px;
+    color: white;
+}
+
+.hero-text .button {
+    background: var(--accent);
+    color: var(--button-text);
+}
+
+/* 6. Hauptinhalt, Textabschnitte, Karten und Galerie. */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.text-section {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.card-grid {
+    display: grid;
+    /* Drei gleich breite Spalten. Die mobile Regel steht am Dateiende. */
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+/* Vier eigene Galeriefotos in zwei Spalten. */
+.gallery-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.card {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.card p {
+    margin-bottom: 0;
+}
+
+figure {
+    margin: 0;
+}
+
+figure img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+figcaption {
+    margin-top: 8px;
+}
+
+/* Vergrösserte Galerie: Nur die Ansicht mit der ID in der URL ist sichtbar. */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+body:has(.lightbox:target) {
+    overflow: hidden;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 100%;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #141414;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    /* Kleiner optischer Ausgleich für das ×-Zeichen. */
+    padding-bottom: 2px;
+    text-decoration: none;
+}
+
+.story-photo {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* 7. Eine Button-Klasse für Links und echte Buttons. */
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--button-text);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    text-decoration: underline;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* 8. Einfaches Formular: alle Felder stehen untereinander. */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form label {
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-form .button {
+    margin-top: 16px;
+}
+
+/* 9. Footer mit Impressum und CSS-Farbschalter. */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 5%;
+}
+
+footer p {
+    margin: 0;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.theme-toggle input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+
+/* 10. Genau ein Breakpoint für Smartphone und kleinere Tablets. */
+@media (max-width: 768px) {
+    .topnav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 24px;
+        padding: 16px 5%;
+        /* Platz für die Smartphone-Kamera und die sichere Bildschirmfläche. */
+        padding-top: calc(40px + env(safe-area-inset-top, 0px));
+    }
+
+    .topnav .logo {
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    /* Auf dem Smartphone stehen Text und vollständiges Bild untereinander. */
+    .hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero img {
+        height: auto;
+    }
+
+    .hero-text {
+        position: static;
+        order: -1;
+        padding: 40px 24px;
+        background: var(--background);
+        color: var(--text);
+    }
+
+    .hero-text h1 {
+        font-size: 44px;
+        color: var(--accent);
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .card-grid, .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    section {
+        padding: 32px 0;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
