@@ -13,26 +13,9 @@
     font-display: swap;
 }
 
-/* 2. Nur sechs Farbvariablen für die ganze Website. */
+/* 2. Standardmodus: dunkle Darstellung der Browser-Steuerelemente. */
 :root {
     color-scheme: dark;
-    --background: #141414;
-    --surface: #252525;
-    --text: #f5f2ea;
-    --accent: #ffd447;
-    --button-text: #141414;
-    --border: #747474;
-}
-
-/* Wenn die Checkbox im Footer angehakt ist, gelten diese Farben. */
-body:has(#light-mode:checked) {
-    color-scheme: light;
-    --background: #edf4e8;
-    --surface: #ffffff;
-    --text: #19382b;
-    --accent: #286343;
-    --button-text: #ffffff;
-    --border: #809a83;
 }
 
 /* 3. Grundlagen: gleiche Schrift und einfache Abstände. */
@@ -46,8 +29,8 @@ html {
 
 body {
     margin: 0;
-    background: var(--background);
-    color: var(--text);
+    background: #141414;
+    color: #f5f2ea;
     font-family: Barlow, Arial, sans-serif;
     font-size: 18px;
     line-height: 1.6;
@@ -76,7 +59,7 @@ p {
 }
 
 a {
-    color: var(--accent);
+    color: #ffd447;
 }
 
 img {
@@ -90,7 +73,7 @@ button, input, textarea {
 }
 
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid #ffd447;
     outline-offset: 4px;
 }
 
@@ -103,7 +86,7 @@ button, input, textarea {
 
 .skip-link:focus {
     top: 8px;
-    background: var(--background);
+    background: #141414;
     padding: 12px;
 }
 
@@ -114,7 +97,7 @@ button, input, textarea {
     align-items: center;
     gap: 28px;
     padding: 24px 5%;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #747474;
 }
 
 .logo {
@@ -173,8 +156,8 @@ button, input, textarea {
 }
 
 .hero-text .button {
-    background: var(--accent);
-    color: var(--button-text);
+    background: #ffd447;
+    color: #141414;
 }
 
 /* 6. Hauptinhalt, Textabschnitte, Karten und Galerie. */
@@ -186,7 +169,7 @@ main {
 
 section {
     padding: 48px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #747474;
 }
 
 .text-section {
@@ -195,7 +178,7 @@ section {
 }
 
 .eyebrow {
-    color: var(--accent);
+    color: #ffd447;
     font-weight: 700;
 }
 
@@ -213,7 +196,7 @@ section {
 }
 
 .card {
-    background: var(--surface);
+    background: #252525;
     padding: 20px;
     border-radius: 8px;
 }
@@ -311,8 +294,8 @@ body:has(.lightbox:target) {
     padding: 12px 24px;
     border: 0;
     border-radius: 4px;
-    background: var(--accent);
-    color: var(--button-text);
+    background: #ffd447;
+    color: #141414;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
@@ -342,10 +325,10 @@ body:has(.lightbox:target) {
 .contact-form input, .contact-form textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid var(--border);
+    border: 1px solid #747474;
     border-radius: 4px;
-    background: var(--surface);
-    color: var(--text);
+    background: #252525;
+    color: #f5f2ea;
 }
 
 .contact-form textarea {
@@ -380,18 +363,72 @@ footer p {
 .theme-toggle input {
     width: 20px;
     height: 20px;
-    accent-color: var(--accent);
+    accent-color: #ffd447;
 }
 
-/* 10. Genau ein Breakpoint für Smartphone und kleinere Tablets. */
+/* 10. Heller Modus: direkte Farben statt Farbvariablen.
+   Diese Regeln gelten, wenn die Checkbox im Footer angehakt ist. */
+body:has(#light-mode:checked) {
+    color-scheme: light;
+    background: #edf4e8;
+    color: #19382b;
+}
+
+body:has(#light-mode:checked) a {
+    color: #286343;
+}
+
+body:has(#light-mode:checked) :focus-visible {
+    outline-color: #286343;
+}
+
+body:has(#light-mode:checked) .skip-link:focus {
+    background: #edf4e8;
+}
+
+body:has(#light-mode:checked) .topnav,
+body:has(#light-mode:checked) section {
+    border-bottom-color: #809a83;
+}
+
+body:has(#light-mode:checked) .eyebrow {
+    color: #286343;
+}
+
+body:has(#light-mode:checked) .card {
+    background: #ffffff;
+}
+
+body:has(#light-mode:checked) .button {
+    background: #286343;
+    color: #ffffff;
+}
+
+body:has(#light-mode:checked) .contact-form input,
+body:has(#light-mode:checked) .contact-form textarea {
+    background: #ffffff;
+    color: #19382b;
+    border-color: #809a83;
+}
+
+body:has(#light-mode:checked) .theme-toggle input {
+    accent-color: #286343;
+}
+
+/* Der Schliessen-Link bleibt auch im hellen Modus weiss. */
+body:has(#light-mode:checked) .lightbox-close {
+    color: #ffffff;
+}
+
+/* 11. Genau ein Breakpoint für Smartphone und kleinere Tablets. */
 @media (max-width: 768px) {
     .topnav {
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px 24px;
         padding: 16px 5%;
-        /* Platz für die Smartphone-Kamera und die sichere Bildschirmfläche. */
-        padding-top: calc(40px + env(safe-area-inset-top, 0px));
+        /* Fester Innenabstand oberhalb der Navigation auf kleinen Bildschirmen. */
+        padding-top: 40px;
     }
 
     .topnav .logo {
@@ -414,13 +451,13 @@ footer p {
         position: static;
         order: -1;
         padding: 40px 24px;
-        background: var(--background);
-        color: var(--text);
+        background: #141414;
+        color: #f5f2ea;
     }
 
     .hero-text h1 {
         font-size: 44px;
-        color: var(--accent);
+        color: #ffd447;
     }
 
     h1 {
@@ -446,6 +483,16 @@ footer p {
     footer {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    /* Auf kleinen Bildschirmen auch den separaten Titelbereich aufhellen. */
+    body:has(#light-mode:checked) .hero-text {
+        background: #edf4e8;
+        color: #19382b;
+    }
+
+    body:has(#light-mode:checked) .hero-text h1 {
+        color: #286343;
     }
 
 }
