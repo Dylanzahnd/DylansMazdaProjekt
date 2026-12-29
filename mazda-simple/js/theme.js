@@ -8,3 +8,4 @@ lightMode.checked = localStorage.getItem("lightMode") === "true";
 lightMode.addEventListener("change", function () {
     localStorage.setItem("lightMode", lightMode.checked);
 });
+
